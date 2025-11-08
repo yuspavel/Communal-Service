@@ -1,0 +1,12 @@
+//Создание миграции
+migrate -path  migrations -database "sqlite://app.db" up 
+
+//Подключение к БД
+sqlite3 app.db
+
+//Проверка на флаг dirty в БД (в зависимости от значения: 0 - миграция завершилась успешно, 1 - миграция завершилась ошибкой)
+//При dirty=1 миграция не может быть продолжена
+select version,dirty from schema_migrations limit 1;
+
+//Установка флага dirty в 0, чтобы продолжить миграцию
+update schema_migrations set dirty=0;

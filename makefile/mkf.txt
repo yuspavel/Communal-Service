@@ -1,0 +1,9 @@
+DB_URL=sqlite://storage/data.db
+
+migrateup:
+	migrate -path internal/db/migrations -database "$(DB_URL)" up
+
+migratedown:
+	migrate -path internal/db/migrations -database "$(DB_URL)" down
+
+.PHONY: migrateup migratedown
