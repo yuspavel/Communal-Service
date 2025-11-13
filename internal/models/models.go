@@ -34,6 +34,19 @@ type Service struct {
 	Unit string `json:"unit"`
 }
 
+type ServiceType struct {
+	ID   uint   `json:"id"`
+	Type string `json:"type"`
+	Code string `json:"code"`
+}
+
+type Account struct {
+	ID         uint  `json:"id"`
+	Account    int64 `json:"account"`
+	ServiceID  uint  `json:"service_id"`
+	CustomerID uint  `json:"customer_id"`
+}
+
 type Meter struct {
 	ID          uint          `json:"id"`
 	ServiceID   uint          `json:"service_id"`
